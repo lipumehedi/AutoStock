@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AutoStock - Product List</title>
+    <style>
+        body { font-family: sans-serif; margin: 40px; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ccc; padding: 8px 12px; text-align: left; }
+        th { background: #222; color: #fff; }
+        .low { color: red; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Automobile Parts Stock</h1>
+    {% if products %}
+    <table>
+        <tr>
+            <th>Code</th><th>Name</th><th>Category</th><th>Brand</th>
+            <th>Car Model</th><th>Stock</th><th>Unit</th><th>Price (¥)</th><th>Status</th>
+        </tr>
+        {% for product in products %}
+        <tr>
+            <td>{{ product.code }}</td>
+            <td>{{ product.name }}</td>
+            <td>{{ product.category.name }}</td>
+            <td>{{ product.brand }}</td>
+            <td>{{ product.car_model }}</td>
+            <td>{{ product.stock }}</td>
+            <td>{{ product.unit }}</td>
+            <td>{{ product.price }}</td>
+            <td>{% if product.is_low_stock %}<span class="low">Low Stock</span>{% else %}OK{% endif %}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <p>No products yet.</p>
+    {% endif %}
+</body>
+</html>
