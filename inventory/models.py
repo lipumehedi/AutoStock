@@ -1,6 +1,5 @@
-from django.db import models
 from django.conf import settings
-
+from django.db import models
 
 
 class Category(models.Model):
@@ -35,8 +34,8 @@ class Product(models.Model):
 
 class StockMovement(models.Model):
     class MovementType(models.TextChoices):
-        IN = 'IN', '入庫'
-        OUT = 'OUT', '出庫'
+        IN = 'IN', 'IN'
+        OUT = 'OUT', 'OUT'
 
     product = models.ForeignKey(
         Product, on_delete=models.CASCADE, related_name='movements'
