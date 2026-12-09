@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AutoStock - {{ product.name }}</title>
+    <style>
+        body { font-family: sans-serif; margin: 40px; background: #f5f5f5; }
+        h1 { font-size: 22px; }
+        .box { background: #fff; padding: 20px; max-width: 700px; border-radius: 8px; margin-bottom: 24px; }
+        table { border-collapse: collapse; background: #fff; width: 100%; max-width: 900px; }
+        th, td { border: 1px solid #ddd; padding: 8px 10px; text-align: left; }
+        th { background: #1976d2; color: #fff; }
+        .low { color: #c62828; font-weight: bold; }
+        .ok { color: #2e7d32; font-weight: bold; }
+        .badge-in { background: #2e7d32; color: #fff; padding: 2px 10px; border-radius: 10px; font-size: 13px; }
+        .badge-out { background: #c62828; color: #fff; padding: 2px 10px; border-radius: 10px; font-size: 13px; }
+        a { color: #1976d2; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>{{ product.code }} - {{ product.name }}</h1>
+        <p>Category: {{ product.category.name }}</p>
+        <p>Brand: {{ product.brand }} | Car Model: {{ product.car_model }}</p>
+        <p>Price: ¥{{ product.price }}</p>
+        <p>Stock: <strong>{{ product.stock }} {{ product.unit }}</strong>
+           (Min: {{ product.min_stock }})
+           {% if product.is_low_stock %}
+               <span class="low">Low Stock</span>
+           {% else %}
+               <span class="ok">OK</span>
+           {% endif %}
+        </p>
+        <p>
+            <a href="{% url 'inventory:movement_add' %}">+ Stock IN / OUT</a> |
+            <a href="{% url 'inventory:product_list' %}">← Product List</a>
+        </p>
+    </div>
+
+    <h1>Movement History - {{ product.name }}</h1>
+    <table>
+        <tr>
+            <th>Date</th>
+            <th>Type</th>
+            <th>Quantity</th>
+            <th>Note</th>
+        </tr>
+        {% for movement in movements %}
+        <tr>
+            <td>{{ movement.created_at|date:"Y-m-d H:i" }}</td>
+            <td>
+                {% if movement.movement_type == 'IN' %}
+                    <span class="badge-in">IN</span>
+                {% else %}
+                    <span class="badge-out">OUT</span>
+                {% endif %}
+            </td>
+            <td>{{ movement.quantity }} {{ product.unit }}</td>
+            <td>{{ movement.note }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4">No movements yet for this product.</td></tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
