@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AutoStock - Stock IN / OUT</title>
+    <style>
+        body { font-family: sans-serif; margin: 40px; background: #f5f5f5; }
+        .box { background: #fff; padding: 24px; max-width: 480px; border-radius: 8px; }
+        h1 { font-size: 22px; margin-top: 0; }
+        label { display: block; margin-top: 14px; font-weight: bold; }
+        input, select { width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box; }
+        .errors { background: #fdecea; color: #b71c1c; padding: 10px; border-radius: 6px; }
+        button { margin-top: 20px; padding: 10px 20px; background: #1976d2; color: #fff; border: none; border-radius: 6px; cursor: pointer; }
+        a { color: #1976d2; }
+    </style>
+</head>
+<body>
+<div class="box">
+    <h1>Stock IN / OUT</h1>
+
+    {% if form.non_field_errors %}
+        <div class="errors">{{ form.non_field_errors }}</div>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        <label>Product</label>
+        {{ form.product }}
+        <label>Type (IN / OUT)</label>
+        {{ form.movement_type }}
+        <label>Quantity</label>
+        {{ form.quantity }}
+        {{ form.quantity.errors }}
+        <label>Note</label>
+        {{ form.note }}
+        <button type="submit">Save Movement</button>
+    </form>
+
+    <p><a href="{% url 'inventory:product_list' %}">&larr; Back to Product List</a></p>
+</div>
+</body>
+</html>
