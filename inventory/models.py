@@ -17,7 +17,7 @@ class Product(models.Model):
     )
     brand = models.CharField(max_length=100, blank=True)
     car_model = models.CharField(max_length=100, blank=True)
-    unit = models.CharField(max_length=20, default='個')
+    unit = models.CharField(max_length=20, default='pcs')
     stock = models.PositiveIntegerField(default=0)
     min_stock = models.PositiveIntegerField(default=5)
     price = models.DecimalField(max_digits=10, decimal_places=2, default=0)
