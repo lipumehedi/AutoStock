@@ -1,0 +1,45 @@
+body { font-family: sans-serif; margin: 0; background: #eef1f4; color: #222; }
+.top-nav { margin: 16px 20px 0; }
+.top-nav a { display: inline-block; background: #14273c; color: #fff; padding: 8px 18px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 14px; }
+.top-nav a:hover { background: #1976d2; text-decoration: none; }
+h1 { font-size: 24px; color: #14273c; max-width: 1000px; margin: 14px auto 10px; padding: 0 20px; box-sizing: border-box; }
+body > p { max-width: 1000px; margin: 0 auto 16px; padding: 0 20px; box-sizing: border-box; font-size: 14px; color: #888; }
+body > p a { color: #1976d2; text-decoration: none; }
+body > p a:hover { text-decoration: underline; }
+table {
+    border-collapse: separate;
+    border-spacing: 0;
+    background: #fff;
+    width: calc(100% - 40px);
+    max-width: 960px;
+    margin: 0 auto 40px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+th, td { padding: 11px 14px; text-align: left; font-size: 14px; }
+th { background: #14273c; color: #fff; font-weight: 600; }
+tbody tr:nth-child(even) td, tr:nth-child(even) td { background: #f7f9fb; }
+tr:hover td { background: #eef4fb; }
+td { border-top: 1px solid #e3e8ee; }
+.badge-out { background: #c62828; color: #fff; padding: 3px 12px; border-radius: 12px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.badge-low { background: #ef6c00; color: #fff; padding: 3px 12px; border-radius: 12px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+a { color: #1976d2; }
+.empty {
+    background: #e8f5e9;
+    border: 1px solid #a5d6a7;
+    color: #2e7d32;
+    font-weight: 600;
+    padding: 18px 20px;
+    border-radius: 10px;
+    max-width: 960px;
+    margin: 0 auto 40px;
+    box-sizing: border-box;
+}
+
+.nav-buttons { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn { display: inline-block; padding: 8px 18px; border-radius: 6px; font-size: 14px; font-weight: 600; text-decoration: none; }
+.btn-outline { background: #fff; color: #14273c !important; border: 1px solid #c9d1d9; }
+.btn-outline:hover { background: #eef4fb; text-decoration: none !important; }
+.btn-primary { background: #1976d2; color: #fff !important; }
+.btn-primary:hover { background: #1565c0; text-decoration: none !important; }
