@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AutoStock - Low Stock Alerts</title>
+    <link rel="stylesheet" href="{% static 'inventory/css/alerts.css' %}">
+</head>
+<body>
+    <p class="top-nav"><a href="{% url 'inventory:dashboard' %}">&larr; Dashboard</a></p>
+    <h1>Low Stock Alerts</h1>
+    <p class="nav-buttons">
+        <a class="btn btn-outline" href="{% url 'inventory:dashboard' %}">Dashboard</a>
+        <a class="btn btn-outline" href="{% url 'inventory:product_list' %}">Product List</a>
+        <a class="btn btn-primary" href="{% url 'inventory:movement_add' %}">+ Stock IN / OUT</a>
+    </p>
+
+    {% if products %}
+    <table>
+        <tr>
+            <th>Code</th><th>Name</th><th>Category</th>
+            <th>Stock</th><th>Min Stock</th><th>Status</th>
+        </tr>
+        {% for product in products %}
+        <tr>
+            <td>{{ product.code }}</td>
+            <td><a href="{% url 'inventory:product_detail' product.pk %}">{{ product.name }}</a></td>
+            <td>{{ product.category.name }}</td>
+            <td>{{ product.stock }} {{ product.unit }}</td>
+            <td>{{ product.min_stock }}</td>
+            <td>
+                {% if product.stock == 0 %}
+                    <span class="badge-out">Out of Stock</span>
+                {% else %}
+                    <span class="badge-low">Low Stock</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <p class="empty">All products are well stocked. No alerts.</p>
+    {% endif %}
+</body>
+</html>
