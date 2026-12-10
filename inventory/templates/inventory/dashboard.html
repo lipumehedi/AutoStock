@@ -1,0 +1,136 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AutoStock - Dashboard</title>
+    <link rel="stylesheet" href="{% static 'inventory/css/dashboard.css' %}">
+</head>
+
+<body>
+<div class="layout">
+    <div class="sidebar">
+        <div class="logo">AutoStock</div>
+        <a href="{% url 'inventory:dashboard' %}" class="active">Dashboard</a>
+        <a href="{% url 'inventory:product_list' %}">Products</a>
+        <a href="{% url 'inventory:product_add' %}">Add Product</a>
+        <a href="{% url 'inventory:movement_add' %}">Stock IN / OUT</a>
+        <a href="{% url 'inventory:movement_list' %}">Movement History</a>
+        <a href="{% url 'inventory:alerts' %}">Low Stock Alerts</a>
+    </div>
+
+    <div class="main">
+        <div class="topbar">
+            <form class="search" method="get" action="{% url 'inventory:product_list' %}">
+                <input type="text" name="q" placeholder="Search parts by name, code, brand...">
+                <button type="submit">Search</button>
+            </form>
+            <div class="top-right">
+                <a class="bell" href="{% url 'inventory:alerts' %}" title="Low stock alerts">
+                    &#128276;{% if low_stock_count %}<span class="badge">{{ low_stock_count }}</span>{% endif %}
+                </a>
+                <div class="profile-wrap">
+                    <button type="button" class="profile-btn" id="profileBtn">
+                        <span class="avatar">{{ user.username|first|upper }}</span>
+                        <span class="uname">{{ user.username }}</span>
+                    </button>
+                    <div class="profile-menu" id="profileMenu">
+                        <div class="pm-head">
+                            <span class="avatar avatar-lg">{{ user.username|first|upper }}</span>
+                            <div>
+                                <div class="pm-name">{{ user.username }}</div>
+                                <div class="pm-email">{{ user.email }}</div>
+                            </div>
+                        </div>
+                        <hr>
+                        <form method="post" action="{% url 'inventory:logout' %}">
+                            {% csrf_token %}
+                            <button type="submit" class="pm-logout">Logout</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <h1>Dashboard</h1>
+        <div class="date">{% now "Y-m-d (D)" %}</div>
+
+        <div class="cards">
+            <div class="card">
+                <div class="label">Total Products</div>
+                <div class="num">{{ total_products }}</div>
+                <div class="sub">registered parts</div>
+            </div>
+            <div class="card">
+                <div class="label">Total Stock</div>
+                <div class="num">{{ total_stock }}</div>
+                <div class="sub">items in stock</div>
+            </div>
+            <div class="card alert">
+                <div class="label">Low Stock</div>
+                <div class="num">{{ low_stock_count }}</div>
+                <div class="sub">products need reorder</div>
+            </div>
+            <div class="card">
+                <div class="label">Today's Movements</div>
+                <div class="num">{{ today_count }}</div>
+                <div class="sub">IN {{ today_in }} / OUT {{ today_out }}</div>
+            </div>
+        </div>
+
+        <div class="panel chart-panel">
+            <h2>Monthly Stock Movements (Last 6 Months)</h2>
+            <div class="chart-wrap"><canvas id="monthlyChart"></canvas></div>
+        </div>
+
+        <div class="cols">
+            <div class="panel">
+                <h2>Recent Movements</h2>
+                <table>
+                    <tr><th>Date</th><th>Product</th><th>Type</th><th>Qty</th></tr>
+                    {% for movement in recent_movements %}
+                    <tr>
+                        <td>{{ movement.created_at|date:"m-d H:i" }}</td>
+                        <td>{{ movement.product.code }} - {{ movement.product.name }}</td>
+                        <td>
+                            {% if movement.movement_type == 'IN' %}
+                                <span class="badge-in">IN</span>
+                            {% else %}
+                                <span class="badge-out">OUT</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ movement.quantity }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="4" class="empty">No movements yet.</td></tr>
+                    {% endfor %}
+                </table>
+            </div>
+
+            <div>
+                <div class="panel quick panel-gap">
+                    <h2>Quick Actions</h2>
+                    <a href="{% url 'inventory:movement_add' %}">+ Stock IN / OUT</a>
+                    <a href="{% url 'inventory:product_add' %}" class="gray">+ Add Product</a>
+                    <a href="{% url 'inventory:movement_list' %}" class="gray">Movement History</a>
+                </div>
+                <div class="panel">
+                    <h2>Low Stock Alerts</h2>
+                    {% for product in low_stock_products %}
+                        <p class="low-item">
+                            <a href="{% url 'inventory:product_detail' product.pk %}">{{ product.code }} - {{ product.name }}</a><br>
+                            <span class="low">Stock {{ product.stock }}</span> (min {{ product.min_stock }})
+                        </p>
+                    {% empty %}
+                        <p class="empty">No low stock products.</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{{ chart_data|json_script:"chart-data" }}
+<script src="{% static 'inventory/js/chart.umd.min.js' %}"></script>
+<script src="{% static 'inventory/js/dashboard_chart.js' %}"></script>
+<script src="{% static 'inventory/js/profile_menu.js' %}"></script>
+</body>
+</html>
