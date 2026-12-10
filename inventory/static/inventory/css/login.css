@@ -1,0 +1,172 @@
+/* Login pages — light design (same style as the YouTube Clone login) */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background-color: #f9fafb;
+    color: #111;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.login-container {
+    background-color: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    padding: 40px 36px;
+    width: 380px;
+    max-width: calc(100% - 32px);
+}
+
+.login-container h1 {
+    font-size: 26px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: #6b7280;
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.login-container label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #111;
+    margin-bottom: 6px;
+}
+
+.login-container input {
+    width: 100%;
+    background-color: #fff;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    color: #111;
+    font-size: 15px;
+    padding: 12px;
+    margin-bottom: 18px;
+    outline: none;
+}
+
+.login-container input:focus {
+    border-color: #2563eb;
+}
+
+.forgot-password {
+    display: block;
+    text-align: right;
+    font-size: 13px;
+    color: #2563eb;
+    text-decoration: none;
+    margin-bottom: 22px;
+}
+
+.forgot-password:hover {
+    text-decoration: underline;
+}
+
+.login-container button[type="submit"] {
+    width: 100%;
+    background-color: #2563eb;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 12px;
+    cursor: pointer;
+}
+
+.login-container button[type="submit"]:hover {
+    background-color: #1d4ed8;
+}
+
+/* Password show/hide toggle (login.js) */
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 44px;
+}
+
+#togglePassword {
+    position: absolute;
+    right: 10px;
+    top: 23px;
+    transform: translateY(-50%);
+    width: auto;
+    background: none;
+    color: #6b7280;
+    border: none;
+    padding: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
+#togglePassword:hover {
+    background: none;
+    color: #111;
+}
+
+#togglePassword svg[hidden] {
+    display: none;
+}
+
+/* Error + info text (login and password reset pages) */
+
+.errors {
+    background: #fdecea;
+    border: 1px solid #f5c6c0;
+    color: #b71c1c;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    margin-bottom: 18px;
+    text-align: center;
+}
+
+.errorlist {
+    color: #b71c1c;
+    font-size: 13px;
+    margin: -10px 0 14px;
+    padding-left: 18px;
+}
+
+.info {
+    font-size: 14px;
+    color: #444;
+    line-height: 1.6;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.center-link {
+    text-align: center;
+    margin-top: 4px;
+    font-size: 14px;
+}
+
+.center-link a {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.center-link a:hover {
+    text-decoration: underline;
+}
