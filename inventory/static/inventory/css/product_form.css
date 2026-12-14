@@ -1,0 +1,103 @@
+/* Add Product — engine background, deep navy card in the center */
+
+body {
+    font-family: sans-serif;
+    margin: 0;
+    color: #fff;
+    min-height: 100vh;
+    background:
+        linear-gradient(rgba(10, 22, 38, 0.82), rgba(10, 22, 38, 0.82)),
+        url('https://images.unsplash.com/photo-1487754180451-c456f719a1fc?q=80&w=1920&auto=format&fit=crop')
+        center / cover no-repeat fixed;
+    background-color: #0a1626;
+}
+
+h1 {
+    font-size: 26px;
+    color: #fff;
+    text-align: center;
+    max-width: 540px;
+    margin: 36px auto 8px;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+body > p {
+    text-align: center;
+    max-width: 540px;
+    margin: 0 auto 14px;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+.main > form {
+    background: #14273c;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    max-width: 540px;
+    margin: 0 auto 48px;
+    padding: 28px 30px 30px;
+    border-radius: 12px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    box-sizing: border-box;
+}
+
+.main > form p { margin: 0 0 6px; }
+
+label {
+    display: block;
+    margin-top: 14px;
+    font-weight: 600;
+    font-size: 14px;
+    color: #dbe5f0;
+}
+
+input, select {
+    width: 100%;
+    padding: 11px 12px;
+    margin-top: 5px;
+    box-sizing: border-box;
+    border: 1px solid #c9d1d9;
+    border-radius: 8px;
+    font-size: 14px;
+    background: #fff;
+    color: #111;
+}
+
+select option { color: #111; }
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #4da3ff;
+    box-shadow: 0 0 0 3px rgba(77, 163, 255, 0.25);
+}
+
+.errorlist { color: #ff9d94; font-size: 13px; margin: 4px 0 0; padding-left: 18px; }
+
+.main form:not(.search) button[type="submit"] {
+    margin-top: 24px;
+    width: 100%;
+    padding: 12px 20px;
+    background: #1976d2;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.main form:not(.search) button[type="submit"]:hover { background: #1565c0; }
+
+a { color: #7db8f0; text-decoration: none; font-size: 14px; }
+a:hover { text-decoration: underline; }
+
+.top-nav { margin: 16px 20px 0; }
+.top-nav a { display: inline-block; background: #14273c; color: #fff; padding: 8px 18px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 14px; }
+.top-nav a:hover { background: #1976d2; text-decoration: none; }
+.main > form { width: 100%; }
+
+/* Clean layout inside base.html */
+.main > h1 { margin: 26px auto 16px; }
+.main > p { text-align: center; margin: 0 auto 30px; }
+.main > p a { color: #7db8f0; text-decoration: none; font-size: 14px; }
+.main > p a:hover { text-decoration: underline; }

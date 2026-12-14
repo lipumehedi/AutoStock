@@ -1,9 +1,19 @@
-body { font-family: sans-serif; margin: 0; background: #eef1f4; color: #222; }
+body {
+    font-family: sans-serif;
+    margin: 0;
+    color: #222;
+    min-height: 100vh;
+    background:
+        linear-gradient(rgba(10, 22, 38, 0.84), rgba(10, 22, 38, 0.84)),
+        url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?q=80&w=1920&auto=format&fit=crop')
+        center / cover no-repeat fixed;
+    background-color: #0a1626;
+}
 .top-nav { margin: 16px 20px 0; }
 .top-nav a { display: inline-block; background: #14273c; color: #fff; padding: 8px 18px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 14px; }
 .top-nav a:hover { background: #1976d2; text-decoration: none; }
-h1 { font-size: 24px; color: #14273c; max-width: 1000px; margin: 14px auto 10px; padding: 0 20px; box-sizing: border-box; }
-body > p { max-width: 1000px; margin: 0 auto 16px; padding: 0 20px; box-sizing: border-box; font-size: 14px; color: #888; }
+h1 { font-size: 24px; color: #fff; max-width: 1000px; margin: 14px auto 10px; padding: 0 20px; box-sizing: border-box; }
+body > p { max-width: 1000px; margin: 0 auto 16px; padding: 0 20px; box-sizing: border-box; font-size: 14px; color: #dbe5f0; }
 body > p a { color: #1976d2; text-decoration: none; }
 body > p a:hover { text-decoration: underline; }
 table {

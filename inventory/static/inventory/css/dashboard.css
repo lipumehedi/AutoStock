@@ -1,5 +1,13 @@
 * { box-sizing: border-box; }
-body { font-family: sans-serif; margin: 0; background: #f2f4f7; color: #222; }
+body {
+    font-family: sans-serif;
+    margin: 0;
+    color: #222;
+    background:
+        linear-gradient(rgba(10, 22, 38, 0.86), rgba(10, 22, 38, 0.86)),
+        url('../img/products-bg.jpg') center / cover no-repeat fixed;
+    background-color: #0a1626;
+}
 .layout { display: flex; min-height: 100vh; }
 
 .sidebar { width: 220px; background: #14273c; color: #cfd9e3; padding: 20px 0; flex-shrink: 0; }
@@ -12,8 +20,8 @@ body { font-family: sans-serif; margin: 0; background: #f2f4f7; color: #222; }
 .sidebar .user { padding: 12px 20px 4px; font-size: 13px; color: #8fa6bb; }
 
 .main { flex: 1; padding: 26px 30px; }
-.main h1 { font-size: 22px; margin: 0 0 4px; }
-.main .date { color: #666; font-size: 13.5px; margin-bottom: 20px; }
+.main h1 { font-size: 24px; margin: 0 0 4px; color: #fff; }
+.main .date { color: #aebfd2; font-size: 13.5px; margin-bottom: 20px; }
 
 .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
 .card { background: #fff; border: 1px solid #e1e6ec; border-radius: 8px; padding: 18px; }
@@ -63,3 +71,76 @@ th { color: #555; font-weight: bold; }
 .profile-menu hr { border: none; border-top: 1px solid rgba(255, 255, 255, 0.18); margin: 14px 0 10px; }
 .pm-logout { width: 100%; background: rgba(255, 255, 255, 0.1); color: #fff; border: 1px solid rgba(255, 255, 255, 0.25); padding: 9px; border-radius: 6px; cursor: pointer; font-size: 14px; }
 .pm-logout:hover { background: #c62828; color: #fff; border-color: #c62828; }
+
+/* Professional polish — matches the other pages */
+.sidebar { box-shadow: 4px 0 18px rgba(0, 0, 0, 0.35); }
+.sidebar .logo { letter-spacing: 0.4px; }
+.topbar { border: none; border-radius: 12px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.30); }
+.card { border: none; border-radius: 12px; border-top: 4px solid #1976d2; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.30); }
+.card.alert { border-top-color: #c62828; }
+.card .label { text-transform: uppercase; letter-spacing: 0.6px; font-size: 11.5px; font-weight: 700; }
+.panel { border: none; border-radius: 12px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.30); }
+.panel h2 { color: #14273c; }
+
+
+/* Steel-blue cards — softer than white, matches the navy theme */
+.topbar, .card, .panel { background: #dfeaf5; }
+.card .label { color: #46617e; }
+.card .num { color: #14273c; }
+.card .sub { color: #5d7891; }
+.panel h2 { color: #14273c; }
+
+/* Notification bell dropdown (YouTube-style) */
+.bell-wrap { position: relative; }
+button.bell { background: none; border: none; cursor: pointer; }
+.notif-menu { display: none; position: absolute; right: 0; top: calc(100% + 12px); width: 330px; max-width: calc(100vw - 40px); background: #fff; border: 1px solid #e1e6ec; border-radius: 12px; box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35); z-index: 60; overflow: hidden; }
+.notif-menu.open { display: block; }
+.notif-head { font-weight: 700; color: #14273c; font-size: 15px; padding: 14px 16px 10px; border-bottom: 1px solid #edf0f3; }
+.notif-item { display: flex; gap: 10px; align-items: flex-start; padding: 12px 16px; text-decoration: none; color: #222; border-bottom: 1px solid #f2f4f7; }
+.notif-item:hover { background: #f2f7fc; }
+.notif-dot { width: 9px; height: 9px; border-radius: 50%; background: #c62828; margin-top: 5px; flex: none; }
+.notif-text { font-size: 13.5px; line-height: 1.45; }
+.notif-text small { display: block; color: #777; font-size: 12px; margin-top: 2px; }
+.notif-empty { padding: 18px 16px; font-size: 13.5px; color: #555; text-align: center; }
+.notif-all { display: block; text-align: center; padding: 12px; font-size: 13.5px; font-weight: 600; color: #1976d2; text-decoration: none; background: #f7fafd; }
+.notif-all:hover { background: #eaf2fa; }
+
+/* Real bell icon + navy notification popup (matches profile popup) */
+button.bell { color: #14273c; display: inline-flex; align-items: center; padding: 4px; }
+button.bell:hover { color: #1976d2; }
+.bell .badge { top: -2px; right: -4px; }
+.notif-menu { background: #14273c; border: 1px solid rgba(255, 255, 255, 0.14); }
+.notif-head { color: #fff; border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
+.notif-item { color: #e8eff7; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+.notif-item:hover { background: rgba(255, 255, 255, 0.07); }
+.notif-text small { color: #8fa6bb; }
+.notif-empty { color: #aebfd2; }
+.notif-all { color: #7db8f0; background: rgba(255, 255, 255, 0.05); }
+.notif-all:hover { background: rgba(255, 255, 255, 0.1); }
+
+/* AutoStock logo */
+.sidebar .logo { display: flex; align-items: center; gap: 10px; font-size: 21px; }
+.logo-icon { flex: none; }
+.logo-accent { color: #4da3ff; }
+
+.logo-img { width: 42px; height: 42px; border-radius: 10px; object-fit: cover; flex: none; }
+
+/* Monthly chart panel — faded warehouse picture behind the chart */
+.chart-panel {
+    background:
+        linear-gradient(rgba(223, 234, 245, 0.90), rgba(223, 234, 245, 0.90)),
+        url('../img/products-bg.jpg') center / cover no-repeat;
+}
+
+/* Sidebar matched with the page background */
+.sidebar {
+    background:
+        linear-gradient(rgba(10, 22, 38, 0.94), rgba(10, 22, 38, 0.94)),
+        url('../img/products-bg.jpg') center / cover no-repeat;
+    background-color: #0a1626;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Prevent horizontal overflow inside the layout */
+.layout { overflow-x: hidden; }
+.main { min-width: 0; }

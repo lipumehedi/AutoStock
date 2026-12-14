@@ -1,4 +1,4 @@
-/* Login pages — light design (same style as the YouTube Clone login) */
+/* Login pages — auto parts background + white card */
 
 * {
     margin: 0;
@@ -8,7 +8,11 @@
 }
 
 body {
-    background-color: #f9fafb;
+    background:
+        linear-gradient(rgba(52, 84, 122, 0.55), rgba(38, 64, 96, 0.62)),
+        url('https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?q=80&w=1920&auto=format&fit=crop')
+        center / cover no-repeat fixed;
+    background-color: #14273c;
     color: #111;
     display: flex;
     justify-content: center;
@@ -17,16 +21,17 @@ body {
 }
 
 .login-container {
-    background-color: #fff;
-    border: 1px solid #e5e7eb;
+    background-color: #14273c;
+    border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 12px;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
     padding: 40px 36px;
     width: 380px;
     max-width: calc(100% - 32px);
 }
 
 .login-container h1 {
+    color: #fff;
     font-size: 26px;
     font-weight: 700;
     text-align: center;
@@ -35,7 +40,7 @@ body {
 
 .subtitle {
     font-size: 14px;
-    color: #6b7280;
+    color: #aebfd2;
     text-align: center;
     margin-bottom: 28px;
 }
@@ -44,16 +49,16 @@ body {
     display: block;
     font-size: 14px;
     font-weight: 600;
-    color: #111;
+    color: #dbe5f0;
     margin-bottom: 6px;
 }
 
 .login-container input {
     width: 100%;
-    background-color: #fff;
-    border: 1px solid #d1d5db;
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.25);
     border-radius: 8px;
-    color: #111;
+    color: #fff;
     font-size: 15px;
     padding: 12px;
     margin-bottom: 18px;
@@ -61,14 +66,14 @@ body {
 }
 
 .login-container input:focus {
-    border-color: #2563eb;
+    border-color: #4da3ff;
 }
 
 .forgot-password {
     display: block;
     text-align: right;
     font-size: 13px;
-    color: #2563eb;
+    color: #7db8f0;
     text-decoration: none;
     margin-bottom: 22px;
 }
@@ -110,7 +115,7 @@ body {
     transform: translateY(-50%);
     width: auto;
     background: none;
-    color: #6b7280;
+    color: #aebfd2;
     border: none;
     padding: 4px;
     cursor: pointer;
@@ -120,7 +125,7 @@ body {
 
 #togglePassword:hover {
     background: none;
-    color: #111;
+    color: #fff;
 }
 
 #togglePassword svg[hidden] {
@@ -149,7 +154,7 @@ body {
 
 .info {
     font-size: 14px;
-    color: #444;
+    color: #dbe5f0;
     line-height: 1.6;
     text-align: center;
     margin-bottom: 20px;
@@ -162,7 +167,7 @@ body {
 }
 
 .center-link a {
-    color: #2563eb;
+    color: #7db8f0;
     text-decoration: none;
     font-weight: 600;
 }

@@ -1,0 +1,77 @@
+/* Stock IN / OUT — warehouse background, deep navy card in the center */
+
+body {
+    font-family: sans-serif;
+    margin: 0;
+    color: #fff;
+    min-height: 100vh;
+    background:
+        linear-gradient(rgba(10, 22, 38, 0.82), rgba(10, 22, 38, 0.82)),
+        url('../img/products-bg.jpg') center / cover no-repeat fixed;
+    background-color: #0a1626;
+}
+
+.box {
+    background: #14273c;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 28px 30px 30px;
+    max-width: 480px;
+    margin: 48px auto;
+    border-radius: 12px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
+h1 { font-size: 22px; margin: 0 0 8px; color: #fff; text-align: center; }
+
+label {
+    display: block;
+    margin-top: 16px;
+    font-weight: 600;
+    font-size: 14px;
+    color: #dbe5f0;
+}
+
+input, select {
+    width: 100%;
+    padding: 11px 12px;
+    margin-top: 5px;
+    box-sizing: border-box;
+    border: 1px solid #c9d1d9;
+    border-radius: 8px;
+    font-size: 14px;
+    background: #fff;
+    color: #111;
+}
+
+select option { color: #111; }
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #4da3ff;
+    box-shadow: 0 0 0 3px rgba(77, 163, 255, 0.25);
+}
+
+.errors { background: #fdecea; color: #b71c1c; padding: 10px 12px; border-radius: 6px; margin-top: 12px; font-size: 14px; }
+.errorlist { color: #ff9d94; font-size: 13px; margin: 4px 0 0; padding-left: 18px; }
+
+.main form:not(.search) button[type="submit"] {
+    margin-top: 24px;
+    width: 100%;
+    padding: 12px 20px;
+    background: #1976d2;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.main form:not(.search) button[type="submit"]:hover { background: #1565c0; }
+
+a { color: #7db8f0; text-decoration: none; font-size: 14px; }
+a:hover { text-decoration: underline; }
+
+.top-nav { margin: 16px 20px 0; }
+.top-nav a { display: inline-block; background: #14273c; color: #fff; padding: 8px 18px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 14px; }
+.top-nav a:hover { background: #1976d2; text-decoration: none; }

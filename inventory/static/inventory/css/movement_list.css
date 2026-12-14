@@ -1,0 +1,45 @@
+body {
+    font-family: sans-serif;
+    margin: 0;
+    color: #222;
+    min-height: 100vh;
+    background:
+        linear-gradient(rgba(10, 22, 38, 0.82), rgba(10, 22, 38, 0.82)),
+        url('../img/products-bg.jpg') center / cover no-repeat fixed;
+    background-color: #0a1626;
+}
+h1 { font-size: 24px; margin: 28px 40px 14px; color: #fff; }
+p { margin: 0 40px 14px; color: #dbe5f0; }
+a { color: #7db8f0; text-decoration: none; }
+a:hover { text-decoration: underline; }
+table {
+    border-collapse: collapse;
+    width: calc(100% - 80px);
+    margin: 0 40px 30px;
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+th, td { padding: 11px 14px; text-align: left; font-size: 14px; }
+th { background: #14273c; color: #fff; font-weight: 600; }
+td { border-top: 1px solid #e3e8ee; }
+tr:nth-child(even) td { background: #f7f9fb; }
+tr:hover td { background: #eef4fb; }
+.badge-in { background: #2e7d32; color: #fff; padding: 3px 12px; border-radius: 10px; font-size: 13px; font-weight: 600; }
+.badge-out { background: #c62828; color: #fff; padding: 3px 12px; border-radius: 10px; font-size: 13px; font-weight: 600; }
+
+.top-nav { margin: 16px 20px 0; }
+.top-nav a { display: inline-block; background: #14273c; color: #fff; padding: 8px 18px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 14px; }
+.top-nav a:hover { background: #1976d2; text-decoration: none; }
+
+/* Professional upgrade — steel-blue table, blue/orange badges */
+table { background: #dfeaf5; border-radius: 14px; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35); }
+th { background: #14273c; text-transform: uppercase; font-size: 12px; letter-spacing: 0.6px; padding: 14px; }
+td { padding: 13px 14px; border-top: 1px solid rgba(20, 39, 60, 0.10); color: #1c2f45; }
+tr:nth-child(even) td { background: rgba(255, 255, 255, 0.45); }
+tr:hover td { background: #cfe2f3; }
+.badge-in { background: #1976d2; padding: 4px 14px; border-radius: 999px; }
+.badge-out { background: #f59e0b; padding: 4px 14px; border-radius: 999px; }
+h1 { font-size: 26px; letter-spacing: 0.3px; }
+.top-nav a { border-radius: 999px; padding: 9px 20px; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35); }
