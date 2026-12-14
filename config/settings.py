@@ -65,6 +65,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'inventory.context_processors.low_stock',
             ],
         },
     },
@@ -134,5 +135,10 @@ MAILERS = {
 }
 
 LOGIN_URL = '/login/'
-LOGIN_REDIRECT_URL = '/products/'
+LOGIN_REDIRECT_URL = '/'
 LOGOUT_REDIRECT_URL = '/login/'
+
+AUTHENTICATION_BACKENDS = [
+    'inventory.backends.EmailOrUsernameBackend',
+    'django.contrib.auth.backends.ModelBackend',
+]
