@@ -1,20 +1,18 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>AutoStock - Add Product</title>
-    <style>
-        body { font-family: sans-serif; margin: 40px; }
-    </style>
-</head>
-<body>
+{% extends 'inventory/base.html' %}
+{% load static %}
+
+{% block title %}AutoStock - Add Product{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'inventory/css/product_form.css' %}">
+{% endblock %}
+
+{% block content %}
     <h1>Add Product</h1>
-    <p><a href="{% url 'inventory:product_add' %}">+ Add Product</a></p>
     <form method="post">
         {% csrf_token %}
         {{ form.as_p }}
         <button type="submit">Save</button>
     </form>
     <p><a href="{% url 'inventory:product_list' %}">Back to Product List</a></p>
-</body>
-</html>
+{% endblock %}

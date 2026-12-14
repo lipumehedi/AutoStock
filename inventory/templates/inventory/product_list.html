@@ -1,19 +1,26 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>AutoStock - Product List</title>
-    <style>
-        body { font-family: sans-serif; margin: 40px; }
-        table { border-collapse: collapse; width: 100%; }
-        th, td { border: 1px solid #ccc; padding: 8px 12px; text-align: left; }
-        th { background: #222; color: #fff; }
-        .low { color: red; font-weight: bold; }
-        a { color: #1976d2; }
-    </style>
-</head>
-<body>
-    <h1>Automobile Parts Stock</h1>
+{% extends 'inventory/base.html' %}
+{% load static %}
+
+{% block title %}AutoStock - Product List{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'inventory/css/product_list.css' %}">
+{% endblock %}
+
+{% block content %}
+<h1>Automobile Parts Stock</h1>
+
+    <form method="get" class="filter-form">
+        <input type="hidden" name="q" value="{{ q }}">
+        <select name="category">
+            <option value="">All Categories</option>
+            {% for category in categories %}
+            <option value="{{ category.id }}" {% if selected_category == category.id|stringformat:'s' %}selected{% endif %}>{{ category.name }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">Filter</button>
+        <a href="{% url 'inventory:product_list' %}">Clear</a>
+    </form>
     {% if products %}
     <table>
         <tr>
@@ -37,5 +44,4 @@
     {% else %}
     <p>No products yet.</p>
     {% endif %}
-</body>
-</html>
+{% endblock %}
