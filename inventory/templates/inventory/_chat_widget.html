@@ -1,0 +1,31 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'inventory/css/chatbot_widget.css' %}">
+<div class="cw-wrap">
+    <div class="cw-panel" id="cwPanel">
+        <div class="cw-head">
+            <img class="cw-logo" src="{% static 'inventory/img/logo.webp' %}" alt="">
+            <div>
+                <div class="cw-title">AutoStock AI</div>
+                <div class="cw-sub">Ask me about your stock</div>
+            </div>
+            <button type="button" class="cw-close" id="cwClose" title="Close">&times;</button>
+        </div>
+        <div class="cw-messages" id="cwMessages">
+            <div class="cw-msg cw-bot">Hello! I am AutoStock AI. Ask me anything about stock, prices or products.</div>
+        </div>
+        <div class="cw-input-row">
+            <input type="text" id="cwInput" placeholder="Ask about stock..." autocomplete="off">
+            <button type="button" id="cwSend" title="Send">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+            </button>
+        </div>
+    </div>
+    <button type="button" class="cw-btn" id="cwBtn" title="AI Chatbot">
+        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    </button>
+</div>
+<form style="display:none">{% csrf_token %}</form>
+<script>
+    window.CW_ASK_URL = "{% url 'inventory:chatbot_ask' %}";
+</script>
+<script src="{% static 'inventory/js/chatbot_widget.js' %}"></script>

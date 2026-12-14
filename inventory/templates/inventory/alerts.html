@@ -1,13 +1,13 @@
+{% extends 'inventory/base.html' %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>AutoStock - Low Stock Alerts</title>
-    <link rel="stylesheet" href="{% static 'inventory/css/alerts.css' %}">
-</head>
-<body>
-    <p class="top-nav"><a href="{% url 'inventory:dashboard' %}">&larr; Dashboard</a></p>
+
+{% block title %}AutoStock - Low Stock Alerts{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'inventory/css/alerts.css' %}">
+{% endblock %}
+
+{% block content %}
     <h1>Low Stock Alerts</h1>
     <p class="nav-buttons">
         <a class="btn btn-outline" href="{% url 'inventory:dashboard' %}">Dashboard</a>
@@ -41,5 +41,4 @@
     {% else %}
     <p class="empty">All products are well stocked. No alerts.</p>
     {% endif %}
-</body>
-</html>
+{% endblock %}

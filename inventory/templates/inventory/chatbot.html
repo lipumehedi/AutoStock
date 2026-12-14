@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AutoStock AI Chatbot</title>
+    <link rel="stylesheet" href="{% static 'inventory/css/chatbot.css' %}">
+</head>
+<body>
+<div class="chat-box">
+    <div class="chat-header">
+        <a href="{% url 'inventory:dashboard' %}" class="back-link">← Dashboard</a>
+        <h2>🤖 AutoStock AI Assistant</h2>
+    </div>
+    <div id="chat-messages" class="chat-messages">
+        <div class="msg bot">Hello! Stock niye question koro. Example: "Brake Pad er stock koto?"</div>
+    </div>
+    <div class="chat-input-row">
+        <input type="text" id="chat-input" placeholder="Type your question...">
+        <button id="chat-send">Send</button>
+    </div>
+</div>
+<script>
+    window.CSRF_TOKEN = "{{ csrf_token }}";
+    window.ASK_URL = "{% url 'inventory:chatbot_ask' %}";
+</script>
+<script src="{% static 'inventory/js/chatbot.js' %}"></script>
+</body>
+</html>

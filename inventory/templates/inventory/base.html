@@ -1,0 +1,85 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}AutoStock{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'inventory/css/dashboard.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+<div class="layout">
+    <div class="sidebar">
+        <div class="logo"><img class="logo-img" src="{% static 'inventory/img/logo.webp' %}" alt="AutoStock logo"><span>Auto<span class="logo-accent">Stock</span></span></div>
+        <a href="{% url 'inventory:dashboard' %}"{% if request.resolver_match.url_name == 'dashboard' %} class="active"{% endif %}>Dashboard</a>
+        <a href="{% url 'inventory:product_list' %}"{% if request.resolver_match.url_name == 'product_list' %} class="active"{% endif %}>Products</a>
+        <a href="{% url 'inventory:product_add' %}"{% if request.resolver_match.url_name == 'product_add' %} class="active"{% endif %}>Add Product</a>
+        <a href="{% url 'inventory:movement_add' %}"{% if request.resolver_match.url_name == 'movement_add' %} class="active"{% endif %}>Stock IN / OUT</a>
+        <a href="{% url 'inventory:movement_list' %}"{% if request.resolver_match.url_name == 'movement_list' %} class="active"{% endif %}>Movement History</a>
+        <a href="{% url 'inventory:alerts' %}"{% if request.resolver_match.url_name == 'alerts' %} class="active"{% endif %}>Low Stock Alerts</a>
+        <a href="{% url 'inventory:chatbot' %}"{% if request.resolver_match.url_name == 'chatbot' %} class="active"{% endif %}>AI Chatbot</a>
+    </div>
+
+    <div class="main">
+        <div class="topbar">
+            <form class="search" method="get" action="{% url 'inventory:product_list' %}">
+                <input type="text" name="q" placeholder="Search parts by name, code, brand...">
+                <button type="submit">Search</button>
+            </form>
+            <div class="top-right">
+                <div class="bell-wrap">
+                    <button type="button" class="bell" id="bellBtn" title="Notifications">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>{% if low_stock_count %}<span class="badge">{{ low_stock_count }}</span>{% endif %}
+                    </button>
+                    <div class="notif-menu" id="notifMenu">
+                        <div class="notif-head">Notifications</div>
+                        {% if low_stock_products %}
+                            {% for p in low_stock_products %}
+                            <a class="notif-item" href="{% url 'inventory:product_detail' p.pk %}">
+                                <span class="notif-dot"></span>
+                                <span class="notif-text">
+                                    <strong>{{ p.name }}</strong>
+                                    {% if p.stock == 0 %}is out of stock{% else %}is low on stock{% endif %}
+                                    <small>Stock: {{ p.stock }} {{ p.unit }} &middot; Min: {{ p.min_stock }}</small>
+                                </span>
+                            </a>
+                            {% endfor %}
+                        {% else %}
+                            <div class="notif-empty">No alerts. All products are well stocked.</div>
+                        {% endif %}
+                        <a class="notif-all" href="{% url 'inventory:alerts' %}">View all alerts &rarr;</a>
+                    </div>
+                </div>
+                <div class="profile-wrap">
+                    <button type="button" class="profile-btn" id="profileBtn">
+                        <span class="avatar">{{ user.username|first|upper }}</span>
+                        <span class="uname">{{ user.username }}</span>
+                    </button>
+                    <div class="profile-menu" id="profileMenu">
+                        <div class="pm-head">
+                            <span class="avatar avatar-lg">{{ user.username|first|upper }}</span>
+                            <div>
+                                <div class="pm-name">{{ user.username }}</div>
+                                <div class="pm-email">{{ user.email }}</div>
+                            </div>
+                        </div>
+                        <hr>
+                        <form method="post" action="{% url 'inventory:logout' %}">
+                            {% csrf_token %}
+                            <button type="submit" class="pm-logout">Logout</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% block content %}{% endblock %}
+    </div>
+</div>
+
+{% include 'inventory/_chat_widget.html' %}
+<script src="{% static 'inventory/js/profile_menu.js' %}"></script>
+<script src="{% static 'inventory/js/notification_menu.js' %}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

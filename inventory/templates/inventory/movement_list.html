@@ -1,20 +1,13 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>AutoStock - Movement History</title>
-    <style>
-        body { font-family: sans-serif; margin: 40px; background: #f5f5f5; }
-        h1 { font-size: 22px; }
-        table { border-collapse: collapse; background: #fff; width: 100%; max-width: 900px; }
-        th, td { border: 1px solid #ddd; padding: 8px 10px; text-align: left; }
-        th { background: #1976d2; color: #fff; }
-        .badge-in { background: #2e7d32; color: #fff; padding: 2px 10px; border-radius: 10px; font-size: 13px; }
-        .badge-out { background: #c62828; color: #fff; padding: 2px 10px; border-radius: 10px; font-size: 13px; }
-        a { color: #1976d2; }
-    </style>
-</head>
-<body>
+{% extends 'inventory/base.html' %}
+{% load static %}
+
+{% block title %}AutoStock - Movement History{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'inventory/css/movement_list.css' %}">
+{% endblock %}
+
+{% block content %}
     <h1>Movement History</h1>
     <p>
         <a href="{% url 'inventory:movement_add' %}">+ Stock IN / OUT</a> |
@@ -47,5 +40,4 @@
         <tr><td colspan="5">No movements yet.</td></tr>
         {% endfor %}
     </table>
-</body>
-</html>
+{% endblock %}
