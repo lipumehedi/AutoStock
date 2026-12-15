@@ -104,15 +104,11 @@ Stock is never edited directly. Every change is a `StockMovement` record, so the
 
 ## Future Plans
 
-- Sales & profit report (from stock OUT data)
-- Edit / delete product
-- PDF stock report
 - Barcode / QR code scanning
 - Multi-user staff roles
-- Deploy online (Render)
 - Expand to Bangladesh — automobile parts stock software, because the auto sector is developing there
 
 ## Author
 
-**MD** — Full Stack Developer (Python / Django).
+**HASAN MD MEHEDI** — Full Stack Developer (Python / Django).
 Portfolio: https://lipumehedi.github.io/mehedi-portfolio
