@@ -261,3 +261,22 @@ th {
     .main > * { max-width: 100%; }
     .card, .panel, .stat-card { margin-left: 0; margin-right: 0; width: 100%; }
 }
+
+/* ===== Mobile fix v3: no horizontal overflow ===== */
+@media (max-width: 768px) {
+    html, body { overflow-x: hidden; }
+    .layout, .main { max-width: 100vw; }
+    .main [class*="grid"], .main [class*="row"], .main [class*="cards"],
+    .main [class*="panels"], .main [class*="stats"] {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        gap: 14px;
+    }
+    .main table {
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        max-width: 100%;
+    }
+    .main img, .main canvas { max-width: 100%; }
+}
