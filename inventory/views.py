@@ -1,15 +1,36 @@
+import json
+import os
 from datetime import date
 
+import requests
+from django.contrib.auth.decorators import login_required
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db import transaction
-from django.db.models import F, Q, Sum
+from django.db.models import DecimalField, ExpressionWrapper, F, Q, Sum
 from django.db.models.functions import TruncMonth
+from django.http import JsonResponse
+from django.shortcuts import render
 from django.urls import reverse_lazy
 from django.utils import timezone
-from django.views.generic import CreateView, DetailView, ListView, TemplateView
+from django.views.decorators.http import require_POST
+from django.views.generic import (
+    CreateView,
+    DeleteView,
+    DetailView,
+    ListView,
+    TemplateView,
+    UpdateView,
+)
 
 from .forms import StockMovementForm
 from .models import Category, Product, StockMovement
+
+from django.http import HttpResponse
+from reportlab.lib import colors
+from reportlab.lib.pagesizes import A4
+from reportlab.lib.units import mm
+from reportlab.platypus import SimpleDocTemplate, Spacer, Table, TableStyle, Paragraph
+from reportlab.lib.styles import getSampleStyleSheet
 
 
 def last_6_months():
@@ -60,7 +81,7 @@ class DashboardView(LoginRequiredMixin, TemplateView):
             .order_by('-created_at')[:5]
         )
 
-        # Step 15: monthly chart data (last 6 months, IN vs OUT)
+        # Monthly chart data (last 6 months, IN vs OUT)
         months = last_6_months()
         labels = [date(y, m, 1).strftime('%b') for y, m in months]
         totals = {(y, m): {'IN': 0, 'OUT': 0} for y, m in months}
@@ -114,7 +135,7 @@ class ProductCreateView(LoginRequiredMixin, CreateView):
     model = Product
     fields = [
         'name', 'code', 'category', 'brand', 'car_model',
-        'unit', 'stock', 'min_stock', 'price',
+        'unit', 'stock', 'min_stock', 'cost_price', 'price',
     ]
     template_name = 'inventory/product_form.html'
     success_url = reverse_lazy('inventory:product_list')
@@ -131,6 +152,22 @@ class ProductDetailView(LoginRequiredMixin, DetailView):
             self.object.movements.order_by('-created_at')
         )
         return context
+
+
+class ProductUpdateView(LoginRequiredMixin, UpdateView):
+    model = Product
+    fields = [
+        'name', 'code', 'category', 'brand', 'car_model',
+        'unit', 'min_stock', 'cost_price', 'price',
+    ]
+    template_name = 'inventory/product_form.html'
+    success_url = reverse_lazy('inventory:product_list')
+
+
+class ProductDeleteView(LoginRequiredMixin, DeleteView):
+    model = Product
+    template_name = 'inventory/product_confirm_delete.html'
+    success_url = reverse_lazy('inventory:product_list')
 
 
 class StockMovementCreateView(LoginRequiredMixin, CreateView):
@@ -175,17 +212,60 @@ class LowStockListView(LoginRequiredMixin, ListView):
         )
 
 
+class SalesReportView(LoginRequiredMixin, TemplateView):
+    template_name = 'inventory/sales_report.html'
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        sales = StockMovement.objects.filter(movement_type='OUT')
+        value = ExpressionWrapper(
+            F('quantity') * F('product__price'),
+            output_field=DecimalField(),
+        )
+        profit = ExpressionWrapper(
+            F('quantity') * (F('product__price') - F('product__cost_price')),
+            output_field=DecimalField(),
+        )
+        context['total_sales_value'] = (
+            sales.aggregate(total=Sum(value))['total'] or 0
+        )
+        context['total_profit'] = (
+            sales.aggregate(total=Sum(profit))['total'] or 0
+        )
+        context['total_items_sold'] = (
+            sales.aggregate(total=Sum('quantity'))['total'] or 0
+        )
+        context['stock_value'] = (
+            Product.objects.aggregate(
+                total=Sum(ExpressionWrapper(
+                    F('stock') * F('price'),
+                    output_field=DecimalField(),
+                ))
+            )['total'] or 0
+        )
+        context['best_sellers'] = (
+            sales.values('product__name', 'product__code', 'product__brand')
+            .annotate(
+                sold_qty=Sum('quantity'),
+                sales_value=Sum(value),
+                profit=Sum(profit),
+            )
+            .order_by('-sold_qty')[:10]
+        )
+        context['monthly_sales'] = (
+            sales.annotate(month=TruncMonth('created_at'))
+            .values('month')
+            .annotate(
+                sold_qty=Sum('quantity'),
+                sales_value=Sum(value),
+                profit=Sum(profit),
+            )
+            .order_by('-month')
+        )
+        return context
+
+
 # --- AI Chatbot ---
-import json
-import os
-
-import requests
-from django.contrib.auth.decorators import login_required
-from django.http import JsonResponse
-from django.shortcuts import render
-from django.views.decorators.http import require_POST
-
-
 @login_required
 def chatbot_page(request):
     return render(request, 'inventory/chatbot.html')
@@ -215,9 +295,53 @@ def chatbot_ask(request):
         r = requests.post(url, headers={'x-goog-api-key': api_key}, json={
             "contents": [{"parts": [{"text": prompt}]}]
         }, timeout=30)
-        print('GEMINI:', r.status_code, r.text[:200])
         reply = r.json()['candidates'][0]['content']['parts'][0]['text']
-    except Exception as e:
-        print('GEMINI ERROR:', e)
+    except Exception:
         reply = 'Sorry, AI is not available right now. Please try again.'
     return JsonResponse({'reply': reply})
+
+
+@login_required
+def stock_report_pdf(request):
+    response = HttpResponse(content_type='application/pdf')
+    response['Content-Disposition'] = 'attachment; filename="autostock_stock_report.pdf"'
+
+    doc = SimpleDocTemplate(response, pagesize=A4)
+    styles = getSampleStyleSheet()
+    elements = [
+        Paragraph('AutoStock - Stock Report', styles['Title']),
+        Paragraph(
+            f"Date: {timezone.localdate()}",
+            styles['Normal'],
+        ),
+        Spacer(1, 6 * mm),
+    ]
+
+    data = [['Code', 'Name', 'Brand', 'Car Model', 'Stock', 'Unit', 'Price (Yen)', 'Value (Yen)']]
+    total_value = 0
+    for p in Product.objects.select_related('category').order_by('code'):
+        value = p.stock * p.price
+        total_value += value
+        data.append([
+            p.code, p.name, p.brand, p.car_model,
+            str(p.stock), p.unit, f'{p.price:.0f}', f'{value:.0f}',
+        ])
+    data.append(['', '', '', '', '', '', 'Total', f'{total_value:.0f}'])
+
+    table = Table(data, repeatRows=1)
+    table.setStyle(TableStyle([
+        ('BACKGROUND', (0, 0), (-1, 0), colors.HexColor('#14273c')),
+        ('TEXTCOLOR', (0, 0), (-1, 0), colors.white),
+        ('FONTNAME', (0, 0), (-1, 0), 'Helvetica-Bold'),
+        ('FONTSIZE', (0, 0), (-1, -1), 9),
+        ('GRID', (0, 0), (-1, -1), 0.5, colors.HexColor('#c9d1d9')),
+        ('ROWBACKGROUNDS', (0, 1), (-1, -2), [colors.white, colors.HexColor('#f7f9fb')]),
+        ('FONTNAME', (0, -1), (-1, -1), 'Helvetica-Bold'),
+        ('BACKGROUND', (0, -1), (-1, -1), colors.HexColor('#dfeaf5')),
+        ('TOPPADDING', (0, 0), (-1, -1), 5),
+        ('BOTTOMPADDING', (0, 0), (-1, -1), 5),
+    ]))
+    elements.append(table)
+    doc.build(elements)
+    return response
+

@@ -11,6 +11,10 @@ from .views import (
     StockMovementListView,
     chatbot_ask,
     chatbot_page,
+    ProductUpdateView,
+    ProductDeleteView,
+    SalesReportView,
+    stock_report_pdf,
 )
 
 app_name = 'inventory'
@@ -59,4 +63,8 @@ urlpatterns = [
     path('alerts/', LowStockListView.as_view(), name='alerts'),
     path('chatbot/', chatbot_page, name='chatbot'),
     path('chatbot/ask/', chatbot_ask, name='chatbot_ask'),
+    path('products/<int:pk>/edit/', ProductUpdateView.as_view(), name='product_edit'),
+    path('products/<int:pk>/delete/', ProductDeleteView.as_view(), name='product_delete'),
+    path('sales-report/', SalesReportView.as_view(), name='sales_report'),
+    path('stock-report/pdf/', stock_report_pdf, name='stock_report_pdf'),
 ]
