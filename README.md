@@ -6,6 +6,14 @@ A web application for managing automobile parts inventory: products by brand and
 
 Built with **Django + PostgreSQL**.
 
+## Live Demo
+
+**https://autostock-5cgk.onrender.com**
+
+Demo account — username: `demo` / password: `demo1234`
+
+> Free hosting: the first visit may take about a minute to wake up.
+
 ## Features
 
 - **Dashboard** — total products, total stock, low-stock count, today's movements, monthly IN/OUT chart (Chart.js)
@@ -14,6 +22,9 @@ Built with **Django + PostgreSQL**.
 - **Movement History** — every IN/OUT with date, quantity, note, and user
 - **Low Stock Alerts** — out-of-stock and low-stock products, plus a notification bell with badge and dropdown on every page
 - **AI Chatbot** — floating chat widget on all pages (Google Gemini API); answers questions like "Which products are out of stock?" from live stock data
+- **Product Edit / Delete** — edit product details (stock changes only through IN/OUT), delete with confirmation
+- **Sales Report** — total sales value, profit (price − cost price), items sold, stock value, best sellers, monthly sales
+- **PDF Stock Report** — download the full stock list with total value as a PDF
 - **Authentication** — login required on every page; username **or** email login; password reset by email
 - **Design** — deep navy + steel-blue theme, warehouse imagery, one shared `base.html` layout (sidebar, search, notifications, profile) for all pages
 
@@ -25,6 +36,7 @@ Built with **Django + PostgreSQL**.
 | Database | PostgreSQL |
 | Frontend | HTML, CSS, JavaScript (separate files), Chart.js |
 | AI | Google Gemini API |
+| Deployment | Render (web) + Neon (PostgreSQL) |
 | Tools | Git, GitHub, PyCharm |
 
 ## Project Structure
@@ -92,6 +104,9 @@ Stock is never edited directly. Every change is a `StockMovement` record, so the
 
 ## Future Plans
 
+- Sales & profit report (from stock OUT data)
+- Edit / delete product
+- PDF stock report
 - Barcode / QR code scanning
 - Multi-user staff roles
 - Deploy online (Render)
