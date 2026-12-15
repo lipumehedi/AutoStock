@@ -20,6 +20,7 @@ class Product(models.Model):
     unit = models.CharField(max_length=20, default='pcs')
     stock = models.PositiveIntegerField(default=0)
     min_stock = models.PositiveIntegerField(default=5)
+    cost_price = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     price = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
