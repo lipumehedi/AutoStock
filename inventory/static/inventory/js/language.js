@@ -56,6 +56,64 @@
         'Login': 'ログイン',
         'Username': 'ユーザー名',
         'Password': 'パスワード',
+        'Notifications': '通知',
+        'View all alerts →': 'すべてのアラートを見る →',
+        'No alerts. All products are well stocked.': 'アラートはありません。在庫は十分です。',
+        'All products are well stocked. No alerts.': '在庫は十分です。アラートはありません。',
+        'is out of stock': 'は在庫切れです',
+        'is low on stock': 'は在庫不足です',
+        'Product List': '商品一覧',
+        'Clear': 'クリア',
+        'Out of Stock': '在庫切れ',
+        'Low Stock': '在庫不足',
+        'OK': 'OK',
+        'No products yet.': 'まだ商品がありません。',
+        'Best Selling Products': '売れ筋商品',
+        'Stock Value in Shelf': '棚卸在庫金額',
+        'Items Sold (OUT)': '販売数 (出庫)',
+        'Sales Value (¥)': '売上金額 (¥)',
+        'Profit (¥)': '利益 (¥)',
+        'Sold Qty': '販売数量',
+        'Month': '月',
+        'No sales yet.': 'まだ売上がありません。',
+        'Save Movement': '入出庫を保存',
+        'Type (IN / OUT)': '種類 (入庫 / 出庫)',
+        'Quantity': '数量',
+        'Note': 'メモ',
+        'Date': '日付',
+        'Product': '商品',
+        'Type': '種類',
+        'Qty': '数量',
+        'Name': '名前',
+        'Code': 'コード',
+        'Category': 'カテゴリ',
+        'Brand': 'ブランド',
+        'Car Model': '車種',
+        'Stock': '在庫',
+        'Min Stock': '最低在庫',
+        'Unit': '単位',
+        'Price (¥)': '価格 (¥)',
+        'Status': '状態',
+        'Actions': '操作',
+        'Delete Product': '商品を削除',
+        'Yes, Delete': 'はい、削除します',
+        'Back to Product List': '商品一覧へ戻る',
+        '← Product List': '← 商品一覧',
+        'No movements yet for this product.': 'この商品の履歴はまだありません。',
+        'AutoStock AI': 'AutoStock AI',
+        'Ask me about your stock': '在庫について聞いてください',
+        'Hello! I am AutoStock AI. Ask me anything about stock, prices or products.': 'こんにちは！AutoStock AIです。在庫・価格・商品について何でも聞いてください。',
+        'Send': '送信',
+        'Forgot Password?': 'パスワードを忘れた場合',
+        'Username or Email': 'ユーザー名またはメールアドレス',
+        'Please enter your credentials to log in.': 'ログイン情報を入力してください。',
+        'Automobile Parts Stock': '自動車部品在庫',
+    };
+
+    const placeholders = {
+        'Search parts by name, code, brand...': '部品名・コード・ブランドで検索...',
+        'Ask about stock...': '在庫について質問...',
+        'Type your question...': '質問を入力...',
     };
 
     const originals = new WeakMap();
@@ -77,8 +135,8 @@
         });
         document.querySelectorAll('input[placeholder]').forEach(function (el) {
             if (!el.dataset.origPlaceholder) el.dataset.origPlaceholder = el.placeholder;
-            el.placeholder = lang === 'ja'
-                ? '部品名・コード・ブランドで検索...'
+            el.placeholder = lang === 'ja' && placeholders[el.dataset.origPlaceholder]
+                ? placeholders[el.dataset.origPlaceholder]
                 : el.dataset.origPlaceholder;
         });
         const btn = document.getElementById('lang-toggle');

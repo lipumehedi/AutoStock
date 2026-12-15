@@ -29,7 +29,7 @@ async function sendMessage() {
         const data = await res.json();
         waiting.textContent = data.reply;
     } catch (e) {
-        waiting.textContent = 'Network error. Abar try koro.';
+        waiting.textContent = 'Network error. Please try again.';
     }
     messagesBox.scrollTop = messagesBox.scrollHeight;
 }

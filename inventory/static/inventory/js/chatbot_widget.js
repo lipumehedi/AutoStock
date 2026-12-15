@@ -41,7 +41,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const data = await res.json();
             typing.textContent = data.reply;
         } catch (e) {
-            typing.textContent = 'Sorry, connection problem. Abar try koro.';
+            typing.textContent = 'Sorry, connection problem. Please try again.';
         }
         messages.scrollTop = messages.scrollHeight;
     }
