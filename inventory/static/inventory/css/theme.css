@@ -221,3 +221,16 @@ th {
     h1 { font-size: 22px; }
     table { display: block; overflow-x: auto; }
 }
+
+#lang-toggle {
+    background: #fff;
+    color: #14273c;
+    border: 1px solid #b9cfe2;
+    border-radius: 10px;
+    padding: 9px 14px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.18s;
+}
+#lang-toggle:hover { background: #1976d2; color: #fff; }

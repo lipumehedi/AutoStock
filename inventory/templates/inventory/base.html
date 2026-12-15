@@ -30,6 +30,7 @@
                 <button type="submit">Search</button>
             </form>
             <div class="top-right">
+                <button id="lang-toggle" type="button">日本語</button>
                 <div class="bell-wrap">
                     <button type="button" class="bell" id="bellBtn" title="Notifications">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>{% if low_stock_count %}<span class="badge">{{ low_stock_count }}</span>{% endif %}
@@ -82,6 +83,7 @@
 {% include 'inventory/_chat_widget.html' %}
 <script src="{% static 'inventory/js/profile_menu.js' %}"></script>
 <script src="{% static 'inventory/js/notification_menu.js' %}"></script>
+<script src="{% static 'inventory/js/language.js' %}"></script>
 {% block extra_js %}{% endblock %}
 </body>
 </html>
