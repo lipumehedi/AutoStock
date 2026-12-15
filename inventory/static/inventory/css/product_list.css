@@ -75,3 +75,33 @@ tr:hover td { background: #eef4fb; }
 /* Filter bar — steel blue to match the theme */
 .filter-form { background: #dfeaf5; border-radius: 14px; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.30); }
 .filter-form select { background: #fff; color: #14273c; border: 1px solid #b9cfe2; border-radius: 8px; font-weight: 600; }
+
+
+.btn-edit, .btn-delete {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.2s;
+}
+.btn-edit {
+    background: #e3f0fb;
+    color: #1976d2;
+    border: 1px solid #1976d2;
+}
+.btn-edit:hover {
+    background: #1976d2;
+    color: #fff;
+}
+.btn-delete {
+    background: #fdecea;
+    color: #c62828;
+    border: 1px solid #c62828;
+    margin-left: 6px;
+}
+.btn-delete:hover {
+    background: #c62828;
+    color: #fff;
+}

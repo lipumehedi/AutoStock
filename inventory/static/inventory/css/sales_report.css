@@ -1,0 +1,75 @@
+body {
+    font-family: sans-serif;
+    margin: 0;
+    color: #222;
+    min-height: 100vh;
+    background:
+        linear-gradient(rgba(10, 22, 38, 0.82), rgba(10, 22, 38, 0.82)),
+        url('../img/products-bg.jpg') center / cover no-repeat fixed;
+    background-color: #0a1626;
+}
+h1 { font-size: 24px; margin: 28px 40px 16px; color: #fff; }
+h2 { font-size: 18px; margin: 26px 40px 12px; color: #fff; }
+
+.cards {
+    display: flex;
+    gap: 16px;
+    margin: 0 40px 10px;
+    flex-wrap: wrap;
+}
+.card {
+    flex: 1;
+    min-width: 200px;
+    background: #dfeaf5;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.30);
+    border-top: 4px solid #1976d2;
+}
+.card-label {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: #46617c;
+}
+.card-value {
+    font-size: 30px;
+    font-weight: 800;
+    color: #14273c;
+    margin-top: 6px;
+}
+
+table {
+    border-collapse: collapse;
+    width: calc(100% - 80px);
+    margin: 0 40px 30px;
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+th, td { padding: 11px 14px; text-align: left; font-size: 14px; }
+th { background: #14273c; color: #fff; font-weight: 600; }
+td { border-top: 1px solid #e3e8ee; }
+tr:nth-child(even) td { background: #f7f9fb; }
+tr:hover td { background: #eef4fb; }
+
+/* PDF download button */
+.pdf-row { margin: 0 40px 16px; }
+.btn-pdf {
+    display: inline-block;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    background: #e3f0fb;
+    color: #1976d2;
+    border: 1px solid #1976d2;
+    transition: 0.2s;
+}
+.btn-pdf:hover {
+    background: #1976d2;
+    color: #fff;
+}

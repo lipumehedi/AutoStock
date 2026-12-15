@@ -1,0 +1,193 @@
+/* AutoStock theme polish — loaded after dashboard.css on every page */
+
+* { box-sizing: border-box; }
+
+body {
+    font-family: "Segoe UI", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Sidebar */
+.sidebar {
+    background: linear-gradient(180deg, #0d1f33 0%, #0a1626 100%);
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.35);
+    padding: 22px 14px;
+}
+.sidebar .logo {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    padding: 4px 10px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+    margin-bottom: 16px;
+}
+.sidebar a {
+    display: block;
+    padding: 11px 14px;
+    margin-bottom: 4px;
+    border-radius: 10px;
+    color: #c7d6e6;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.18s, color 0.18s, transform 0.18s;
+}
+.sidebar a:hover {
+    background: rgba(25, 118, 210, 0.22);
+    color: #fff;
+    transform: translateX(3px);
+}
+.sidebar a.active {
+    background: #1976d2;
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(25, 118, 210, 0.45);
+}
+
+/* Topbar */
+.topbar {
+    background: rgba(223, 234, 245, 0.96);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    padding: 10px 16px;
+}
+.topbar .search input {
+    border: 1px solid #b9cfe2;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.18s, box-shadow 0.18s;
+}
+.topbar .search input:focus {
+    border-color: #1976d2;
+    box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.22);
+}
+.topbar .search button {
+    background: #1976d2;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 20px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.18s, transform 0.12s;
+}
+.topbar .search button:hover { background: #1565c0; }
+.topbar .search button:active { transform: scale(0.97); }
+
+/* Headings */
+h1 {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+}
+
+/* Cards */
+.card {
+    border-radius: 16px;
+    transition: transform 0.18s, box-shadow 0.18s;
+}
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 34px rgba(0, 0, 0, 0.38);
+}
+
+/* Tables */
+table {
+    border-radius: 14px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32);
+}
+th {
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    font-size: 12px;
+    padding: 13px 14px;
+}
+td { padding: 12px 14px; }
+tr { transition: background 0.15s; }
+
+/* Buttons everywhere */
+.btn-edit, .btn-delete {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.2s;
+}
+.btn-edit { background: #e3f0fb; color: #1976d2; border: 1px solid #1976d2; }
+.btn-edit:hover { background: #1976d2; color: #fff; text-decoration: none; }
+.btn-delete { background: #fdecea; color: #c62828; border: 1px solid #c62828; margin-left: 6px; }
+.btn-delete:hover { background: #c62828; color: #fff; text-decoration: none; }
+
+/* Form inputs */
+input, select, textarea {
+    font-family: inherit;
+}
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #1976d2 !important;
+    box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.22);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #0a1626; }
+::-webkit-scrollbar-thumb {
+    background: #2c4a6b;
+    border-radius: 8px;
+    border: 2px solid #0a1626;
+}
+::-webkit-scrollbar-thumb:hover { background: #1976d2; }
+
+/* Page fade-in */
+.main { animation: pageIn 0.35s ease; }
+@keyframes pageIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== Glassy Dashboard (glassmorphism) ===== */
+.sidebar {
+    background: rgba(13, 27, 45, 0.55);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border-right: 1px solid rgba(255, 255, 255, 0.12);
+}
+.topbar {
+    background: rgba(223, 234, 245, 0.55);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+}
+.card, .panel, .stat-card {
+    background: rgba(223, 234, 245, 0.62);
+    backdrop-filter: blur(16px) saturate(150%);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.50);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+table {
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+}
+th {
+    background: rgba(20, 39, 60, 0.88);
+    backdrop-filter: blur(10px);
+}
+.filter-form {
+    background: rgba(223, 234, 245, 0.62);
+    backdrop-filter: blur(16px) saturate(150%);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.50);
+}
+.box {
+    background: rgba(20, 39, 60, 0.62);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}

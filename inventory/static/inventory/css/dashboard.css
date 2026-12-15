@@ -144,3 +144,29 @@ button.bell:hover { color: #1976d2; }
 /* Prevent horizontal overflow inside the layout */
 .layout { overflow-x: hidden; }
 .main { min-width: 0; }
+
+
+/* Fixed sidebar + topbar */
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    z-index: 200;
+}
+.main {
+    margin-left: 230px;
+}
+.topbar {
+    position: fixed;
+    top: 16px;
+    left: 246px;
+    right: 16px;
+    z-index: 150;
+    border-radius: 14px;
+}
+.main {
+    margin-left: 230px;
+    padding-top: 106px;
+}
