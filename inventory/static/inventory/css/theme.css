@@ -234,3 +234,30 @@ th {
     transition: 0.18s;
 }
 #lang-toggle:hover { background: #1976d2; color: #fff; }
+
+/* ===== Mobile fix v2 ===== */
+@media (max-width: 768px) {
+    .topbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+    }
+    .topbar .search {
+        display: flex;
+        flex: 1 1 100%;
+        gap: 8px;
+    }
+    .topbar .search input { flex: 1; min-width: 0; }
+    .top-right {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-left: auto;
+    }
+    #lang-toggle { white-space: nowrap; }
+    .uname { display: none; }
+    .main { padding-top: 158px; }
+    .main > * { max-width: 100%; }
+    .card, .panel, .stat-card { margin-left: 0; margin-right: 0; width: 100%; }
+}
