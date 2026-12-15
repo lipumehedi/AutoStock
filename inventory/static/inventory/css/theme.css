@@ -280,3 +280,14 @@ th {
     }
     .main img, .main canvas { max-width: 100%; }
 }
+
+/* ===== Mobile fix v4: dashboard two-column area ===== */
+@media (max-width: 768px) {
+    .main .cols, .main .cards {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        gap: 14px;
+    }
+    .main .cols > *, .main .cards > *,
+    .main .panel, .main .card { min-width: 0; }
+}
