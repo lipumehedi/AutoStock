@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <title>{% block title %}AutoStock{% endblock %}</title>
     <link rel="stylesheet" href="{% static 'inventory/css/dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'inventory/css/theme.css' %}">
     {% block extra_css %}{% endblock %}
 </head>
 
@@ -18,6 +19,7 @@
         <a href="{% url 'inventory:movement_add' %}"{% if request.resolver_match.url_name == 'movement_add' %} class="active"{% endif %}>Stock IN / OUT</a>
         <a href="{% url 'inventory:movement_list' %}"{% if request.resolver_match.url_name == 'movement_list' %} class="active"{% endif %}>Movement History</a>
         <a href="{% url 'inventory:alerts' %}"{% if request.resolver_match.url_name == 'alerts' %} class="active"{% endif %}>Low Stock Alerts</a>
+        <a href="{% url 'inventory:sales_report' %}"{% if request.resolver_match.url_name == 'sales_report' %} class="active"{% endif %}>Sales Report</a>
         <a href="{% url 'inventory:chatbot' %}"{% if request.resolver_match.url_name == 'chatbot' %} class="active"{% endif %}>AI Chatbot</a>
     </div>
 

@@ -1,0 +1,26 @@
+{% extends 'inventory/base.html' %}
+{% load static %}
+
+{% block title %}Delete Product - AutoStock{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'inventory/css/product_form.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="box">
+    <h1>Delete Product</h1>
+    <p style="color:#fff; text-align:center;">
+        Are you sure you want to delete
+        <strong>{{ object.name }}</strong> ({{ object.code }})?<br>
+        Stock: {{ object.stock }} {{ object.unit }} — this cannot be undone.
+    </p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" style="background:#c62828;">Yes, Delete</button>
+    </form>
+    <p style="text-align:center; margin-top:14px;">
+        <a href="{% url 'inventory:product_list' %}" style="color:#90caf9;">Cancel</a>
+    </p>
+</div>
+{% endblock %}

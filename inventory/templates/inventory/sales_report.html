@@ -1,0 +1,71 @@
+{% extends 'inventory/base.html' %}
+{% load static %}
+
+{% block title %}Sales Report - AutoStock{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'inventory/css/sales_report.css' %}">
+{% endblock %}
+
+{% block content %}
+<h1>Sales Report</h1>
+
+<p class="pdf-row">
+    <a class="btn-pdf" href="{% url 'inventory:stock_report_pdf' %}">Download Stock Report (PDF)</a>
+</p>
+
+<div class="cards">
+    <div class="card">
+        <div class="card-label">Total Sales Value</div>
+        <div class="card-value">¥{{ total_sales_value|floatformat:0 }}</div>
+    </div>
+    <div class="card">
+        <div class="card-label">Total Profit</div>
+        <div class="card-value">¥{{ total_profit|floatformat:0 }}</div>
+    </div>
+    <div class="card">
+        <div class="card-label">Items Sold (OUT)</div>
+        <div class="card-value">{{ total_items_sold }}</div>
+    </div>
+    <div class="card">
+        <div class="card-label">Stock Value in Shelf</div>
+        <div class="card-value">¥{{ stock_value|floatformat:0 }}</div>
+    </div>
+</div>
+
+<h2>Best Selling Products</h2>
+<table>
+    <tr>
+        <th>Product</th><th>Code</th><th>Brand</th><th>Sold Qty</th><th>Sales Value (¥)</th><th>Profit (¥)</th>
+    </tr>
+    {% for row in best_sellers %}
+    <tr>
+        <td>{{ row.product__name }}</td>
+        <td>{{ row.product__code }}</td>
+        <td>{{ row.product__brand }}</td>
+        <td>{{ row.sold_qty }}</td>
+        <td>{{ row.sales_value|floatformat:0 }}</td>
+        <td>{{ row.profit|floatformat:0 }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="6">No sales yet.</td></tr>
+    {% endfor %}
+</table>
+
+<h2>Monthly Sales</h2>
+<table>
+    <tr>
+        <th>Month</th><th>Items Sold</th><th>Sales Value (¥)</th><th>Profit (¥)</th>
+    </tr>
+    {% for row in monthly_sales %}
+    <tr>
+        <td>{{ row.month|date:"Y-m" }}</td>
+        <td>{{ row.sold_qty }}</td>
+        <td>{{ row.sales_value|floatformat:0 }}</td>
+        <td>{{ row.profit|floatformat:0 }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="4">No sales yet.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

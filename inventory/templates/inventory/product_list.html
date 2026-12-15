@@ -25,7 +25,7 @@
     <table>
         <tr>
             <th>Code</th><th>Name</th><th>Category</th><th>Brand</th>
-            <th>Car Model</th><th>Stock</th><th>Unit</th><th>Price (¥)</th><th>Status</th>
+            <th>Car Model</th><th>Stock</th><th>Unit</th><th>Price (¥)</th><th>Status</th><th>Actions</th>
         </tr>
         {% for product in products %}
         <tr>
@@ -38,6 +38,10 @@
             <td>{{ product.unit }}</td>
             <td>{{ product.price }}</td>
             <td>{% if product.is_low_stock %}<span class="low">Low Stock</span>{% else %}OK{% endif %}</td>
+            <td>
+                <a class="btn-edit" href="{% url 'inventory:product_edit' product.pk %}">Edit</a>
+                <a class="btn-delete" href="{% url 'inventory:product_delete' product.pk %}">Delete</a>
+            </td>
         </tr>
         {% endfor %}
     </table>
