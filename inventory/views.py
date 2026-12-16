@@ -203,8 +203,7 @@ class ProductDeleteView(LoginRequiredMixin, DemoReadOnlyMixin, DeleteView):
     template_name = 'inventory/product_confirm_delete.html'
     success_url = reverse_lazy('inventory:product_list')
 
-
-class StockMovementCreateView(LoginRequiredMixin, CreateView):
+class StockMovementCreateView(LoginRequiredMixin, DemoReadOnlyMixin, CreateView):
     model = StockMovement
     form_class = StockMovementForm
     template_name = 'inventory/movement_form.html'

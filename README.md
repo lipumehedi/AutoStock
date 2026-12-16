@@ -25,8 +25,10 @@ Demo account — username: `demo` / password: `demo1234`
 - **Product Edit / Delete** — edit product details (stock changes only through IN/OUT), delete with confirmation
 - **Sales Report** — total sales value, profit (price − cost price), items sold, stock value, best sellers, monthly sales
 - **PDF Stock Report** — download the full stock list with total value as a PDF
-- **Authentication** — login required on every page; username **or** email login; password reset by email
-- **Design** — deep navy + steel-blue theme, warehouse imagery, one shared `base.html` layout (sidebar, search, notifications, profile) for all pages
+- **Authentication** — login required on every page; username **or** email login; password reset pages
+- **Security** — demo account is read-only (no add/edit/delete, capped movements, chatbot rate limit); login brute-force block (10 wrong tries in 15 minutes); HTTPS + HSTS, secure cookies, 8-hour session; secrets in environment variables, never in code
+- **Language** — EN / 日本語 toggle
+- **Design** — deep navy + steel-blue theme, warehouse imagery, one shared `base.html` layout (sidebar, search, notifications, profile) for all pages; mobile responsive
 
 ## Tech Stack
 
@@ -49,6 +51,7 @@ Automobile_Stock/
 │   ├── views.py       # dashboard, products, movements, alerts, chatbot
 │   ├── urls.py
 │   ├── context_processors.py   # low-stock data for every page
+│   ├── middleware.py  # login brute-force block
 │   ├── backends.py    # email-or-username login
 │   ├── templates/inventory/    # base.html + page templates
 │   └── static/inventory/       # css / js / img
@@ -105,6 +108,7 @@ Stock is never edited directly. Every change is a `StockMovement` record, so the
 ## Future Plans
 
 - Barcode / QR code scanning
+- Customer module (CRM)
 - Multi-user staff roles
 - Expand to Bangladesh — automobile parts stock software, because the auto sector is developing there
 
