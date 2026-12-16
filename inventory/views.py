@@ -5,10 +5,11 @@ from datetime import date
 import requests
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.mixins import LoginRequiredMixin
+from django.core.cache import cache
 from django.db import transaction
 from django.db.models import DecimalField, ExpressionWrapper, F, Q, Sum
 from django.db.models.functions import TruncMonth
-from django.http import JsonResponse
+from django.http import HttpResponse, HttpResponseForbidden, JsonResponse
 from django.shortcuts import render
 from django.urls import reverse_lazy
 from django.utils import timezone
@@ -21,16 +22,47 @@ from django.views.generic import (
     TemplateView,
     UpdateView,
 )
+from reportlab.lib import colors
+from reportlab.lib.pagesizes import A4, landscape
+from reportlab.lib.styles import getSampleStyleSheet
+from reportlab.lib.units import mm
+from reportlab.platypus import (
+    Paragraph,
+    SimpleDocTemplate,
+    Spacer,
+    Table,
+    TableStyle,
+)
 
 from .forms import StockMovementForm
 from .models import Category, Product, StockMovement
 
-from django.http import HttpResponse
-from reportlab.lib import colors
-from reportlab.lib.pagesizes import A4
-from reportlab.lib.units import mm
-from reportlab.platypus import SimpleDocTemplate, Spacer, Table, TableStyle, Paragraph
-from reportlab.lib.styles import getSampleStyleSheet
+# Public demo account (username/password shared in README + portfolio).
+# It may look around, use Stock IN/OUT and ask the AI chatbot, but it
+# must not add, edit or delete products, so the demo data stays clean
+# for the next visitor.
+DEMO_USERNAME = 'demo'
+DEMO_CHAT_LIMIT_PER_HOUR = 20
+DEMO_MOVEMENT_MAX_QUANTITY = 50
+
+
+def is_demo_user(user):
+    return user.is_authenticated and user.username == DEMO_USERNAME
+
+
+class DemoReadOnlyMixin:
+    """Block the public demo account from changing product data."""
+
+    def dispatch(self, request, *args, **kwargs):
+        if is_demo_user(request.user):
+            return HttpResponseForbidden(
+                '<h2>Demo account is read-only</h2>'
+                '<p>Product add / edit / delete is disabled for the '
+                'public demo account. You can still view products, '
+                'use Stock IN/OUT and ask the AI chatbot.</p>'
+                '<p><a href="/">Back to Dashboard</a></p>'
+            )
+        return super().dispatch(request, *args, **kwargs)
 
 
 def last_6_months():
@@ -131,7 +163,7 @@ class ProductListView(LoginRequiredMixin, ListView):
         return context
 
 
-class ProductCreateView(LoginRequiredMixin, CreateView):
+class ProductCreateView(LoginRequiredMixin, DemoReadOnlyMixin, CreateView):
     model = Product
     fields = [
         'name', 'code', 'category', 'brand', 'car_model',
@@ -154,7 +186,7 @@ class ProductDetailView(LoginRequiredMixin, DetailView):
         return context
 
 
-class ProductUpdateView(LoginRequiredMixin, UpdateView):
+class ProductUpdateView(LoginRequiredMixin, DemoReadOnlyMixin, UpdateView):
     model = Product
     fields = [
         'name', 'code', 'category', 'brand', 'car_model',
@@ -164,7 +196,7 @@ class ProductUpdateView(LoginRequiredMixin, UpdateView):
     success_url = reverse_lazy('inventory:product_list')
 
 
-class ProductDeleteView(LoginRequiredMixin, DeleteView):
+class ProductDeleteView(LoginRequiredMixin, DemoReadOnlyMixin, DeleteView):
     model = Product
     template_name = 'inventory/product_confirm_delete.html'
     success_url = reverse_lazy('inventory:product_list')
@@ -177,6 +209,18 @@ class StockMovementCreateView(LoginRequiredMixin, CreateView):
     success_url = reverse_lazy('inventory:product_list')
 
     def form_valid(self, form):
+        # Demo visitors may test IN/OUT, but not with huge quantities
+        # that would wreck the demo stock numbers.
+        if (
+            is_demo_user(self.request.user)
+            and form.cleaned_data['quantity'] > DEMO_MOVEMENT_MAX_QUANTITY
+        ):
+            form.add_error(
+                'quantity',
+                f'Demo account limit: maximum '
+                f'{DEMO_MOVEMENT_MAX_QUANTITY} per movement.',
+            )
+            return self.form_invalid(form)
         with transaction.atomic():
             movement = form.save(commit=False)
             movement.user = self.request.user
@@ -275,9 +319,25 @@ def chatbot_page(request):
 @require_POST
 def chatbot_ask(request):
     data = json.loads(request.body)
-    question = data.get('message', '').strip()
+    question = data.get('message', '').strip()[:500]
     if not question:
         return JsonResponse({'reply': 'Please write a question.'})
+
+    # The demo password is public, so limit demo chatbot use per IP.
+    # This protects the Gemini free-tier quota from spam.
+    if is_demo_user(request.user):
+        forwarded = request.META.get('HTTP_X_FORWARDED_FOR', '')
+        ip = forwarded.split(',')[0].strip() or request.META.get(
+            'REMOTE_ADDR', 'unknown'
+        )
+        cache_key = f'demo-chat-count-{ip}'
+        count = cache.get(cache_key, 0)
+        if count >= DEMO_CHAT_LIMIT_PER_HOUR:
+            return JsonResponse({
+                'reply': 'Demo chat limit reached. '
+                         'Please try again after one hour.'
+            })
+        cache.set(cache_key, count + 1, timeout=3600)
 
     products = Product.objects.all()
     stock_info = "\n".join(
@@ -301,47 +361,78 @@ def chatbot_ask(request):
     return JsonResponse({'reply': reply})
 
 
+# --- PDF Stock Report ---
 @login_required
 def stock_report_pdf(request):
     response = HttpResponse(content_type='application/pdf')
-    response['Content-Disposition'] = 'attachment; filename="autostock_stock_report.pdf"'
+    response['Content-Disposition'] = (
+        'attachment; filename="autostock_stock_report.pdf"'
+    )
 
-    doc = SimpleDocTemplate(response, pagesize=A4)
+    doc = SimpleDocTemplate(
+        response,
+        pagesize=landscape(A4),
+        leftMargin=12 * mm,
+        rightMargin=12 * mm,
+        topMargin=14 * mm,
+        bottomMargin=14 * mm,
+    )
     styles = getSampleStyleSheet()
+    cell = styles['Normal']
+    cell.fontSize = 9
+    cell.leading = 11
+
     elements = [
         Paragraph('AutoStock - Stock Report', styles['Title']),
-        Paragraph(
-            f"Date: {timezone.localdate()}",
-            styles['Normal'],
-        ),
+        Paragraph(f"Date: {timezone.localdate()}", styles['Normal']),
         Spacer(1, 6 * mm),
     ]
 
-    data = [['Code', 'Name', 'Brand', 'Car Model', 'Stock', 'Unit', 'Price (Yen)', 'Value (Yen)']]
+    data = [[
+        'Code', 'Name', 'Brand', 'Car Model',
+        'Stock', 'Unit', 'Price (Yen)', 'Value (Yen)',
+    ]]
     total_value = 0
     for p in Product.objects.select_related('category').order_by('code'):
         value = p.stock * p.price
         total_value += value
         data.append([
-            p.code, p.name, p.brand, p.car_model,
-            str(p.stock), p.unit, f'{p.price:.0f}', f'{value:.0f}',
+            p.code,
+            Paragraph(p.name, cell),
+            Paragraph(p.brand, cell),
+            Paragraph(p.car_model, cell),
+            str(p.stock),
+            p.unit,
+            f'{p.price:,.0f}',
+            f'{value:,.0f}',
         ])
-    data.append(['', '', '', '', '', '', 'Total', f'{total_value:.0f}'])
+    data.append(['', '', '', '', '', '', 'Total', f'{total_value:,.0f}'])
 
-    table = Table(data, repeatRows=1)
+    table = Table(
+        data,
+        repeatRows=1,
+        colWidths=[
+            24 * mm, 62 * mm, 32 * mm, 32 * mm,
+            18 * mm, 16 * mm, 34 * mm, 38 * mm,
+        ],
+    )
     table.setStyle(TableStyle([
         ('BACKGROUND', (0, 0), (-1, 0), colors.HexColor('#14273c')),
         ('TEXTCOLOR', (0, 0), (-1, 0), colors.white),
         ('FONTNAME', (0, 0), (-1, 0), 'Helvetica-Bold'),
         ('FONTSIZE', (0, 0), (-1, -1), 9),
         ('GRID', (0, 0), (-1, -1), 0.5, colors.HexColor('#c9d1d9')),
-        ('ROWBACKGROUNDS', (0, 1), (-1, -2), [colors.white, colors.HexColor('#f7f9fb')]),
+        (
+            'ROWBACKGROUNDS', (0, 1), (-1, -2),
+            [colors.white, colors.HexColor('#f7f9fb')],
+        ),
         ('FONTNAME', (0, -1), (-1, -1), 'Helvetica-Bold'),
         ('BACKGROUND', (0, -1), (-1, -1), colors.HexColor('#dfeaf5')),
+        ('ALIGN', (4, 0), (-1, -1), 'RIGHT'),
+        ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'),
         ('TOPPADDING', (0, 0), (-1, -1), 5),
         ('BOTTOMPADDING', (0, 0), (-1, -1), 5),
     ]))
     elements.append(table)
     doc.build(elements)
     return response
-
