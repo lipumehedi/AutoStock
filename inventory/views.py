@@ -1,6 +1,7 @@
 import json
 import os
 from datetime import date
+from xml.sax.saxutils import escape
 
 import requests
 from django.contrib.auth.decorators import login_required
@@ -44,6 +45,7 @@ from .models import Category, Product, StockMovement
 DEMO_USERNAME = 'demo'
 DEMO_CHAT_LIMIT_PER_HOUR = 20
 DEMO_MOVEMENT_MAX_QUANTITY = 50
+DEMO_MOVEMENT_LIMIT_PER_HOUR = 30
 
 
 def is_demo_user(user):
@@ -143,8 +145,8 @@ class ProductListView(LoginRequiredMixin, ListView):
     def get_queryset(self):
         queryset = Product.objects.select_related('category').order_by('code')
         category = self.request.GET.get('category', '')
-        if category:
-            queryset = queryset.filter(category_id=category)
+        if category.isdigit():
+            queryset = queryset.filter(category_id=int(category))
         q = self.request.GET.get('q', '').strip()
         if q:
             queryset = queryset.filter(
@@ -221,16 +223,49 @@ class StockMovementCreateView(LoginRequiredMixin, CreateView):
                 f'{DEMO_MOVEMENT_MAX_QUANTITY} per movement.',
             )
             return self.form_invalid(form)
+        demo_cache_key = None
+        if is_demo_user(self.request.user):
+            forwarded = self.request.META.get('HTTP_X_FORWARDED_FOR', '')
+            ip = forwarded.split(',')[0].strip() or self.request.META.get(
+                'REMOTE_ADDR', 'unknown'
+            )
+            demo_cache_key = f'demo-movement-count-{ip}'
+            if cache.get(demo_cache_key, 0) >= DEMO_MOVEMENT_LIMIT_PER_HOUR:
+                form.add_error(
+                    None,
+                    'Demo account limit: too many movements this hour. '
+                    'Please try again later.',
+                )
+                return self.form_invalid(form)
         with transaction.atomic():
             movement = form.save(commit=False)
             movement.user = self.request.user
-            product = movement.product
+            # Lock the product row and re-check stock inside the
+            # transaction, so simultaneous OUT movements cannot
+            # push stock below zero.
+            product = Product.objects.select_for_update().get(
+                pk=movement.product_id
+            )
             if movement.movement_type == StockMovement.MovementType.IN:
                 product.stock += movement.quantity
             else:
+                if movement.quantity > product.stock:
+                    form.add_error(
+                        'quantity',
+                        f'Not enough stock. {product.code} has only '
+                        f'{product.stock} {product.unit} in stock.',
+                    )
+                    return self.form_invalid(form)
                 product.stock -= movement.quantity
             product.save()
+            movement.product = product
             movement.save()
+        if demo_cache_key:
+            cache.set(
+                demo_cache_key,
+                cache.get(demo_cache_key, 0) + 1,
+                timeout=3600,
+            )
         return super().form_valid(form)
 
 
@@ -318,8 +353,14 @@ def chatbot_page(request):
 @login_required
 @require_POST
 def chatbot_ask(request):
-    data = json.loads(request.body)
-    question = data.get('message', '').strip()[:500]
+    try:
+        data = json.loads(request.body)
+    except (json.JSONDecodeError, UnicodeDecodeError):
+        return JsonResponse({'reply': 'Invalid request.'}, status=400)
+    if not isinstance(data, dict):
+        return JsonResponse({'reply': 'Invalid request.'}, status=400)
+    message = data.get('message', '')
+    question = message.strip()[:500] if isinstance(message, str) else ''
     if not question:
         return JsonResponse({'reply': 'Please write a question.'})
 
@@ -398,9 +439,9 @@ def stock_report_pdf(request):
         total_value += value
         data.append([
             p.code,
-            Paragraph(p.name, cell),
-            Paragraph(p.brand, cell),
-            Paragraph(p.car_model, cell),
+            Paragraph(escape(p.name), cell),
+            Paragraph(escape(p.brand), cell),
+            Paragraph(escape(p.car_model), cell),
             str(p.stock),
             p.unit,
             f'{p.price:,.0f}',
