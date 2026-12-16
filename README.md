@@ -112,3 +112,7 @@ Stock is never edited directly. Every change is a `StockMovement` record, so the
 
 **HASAN MD MEHEDI** — Full Stack Developer (Python / Django).
 Portfolio: https://lipumehedi.github.io/mehedi-portfolio
+
+## System Design
+
+Architecture, database design, core logic and security: see [SYSTEM_DESIGN.md](SYSTEM_DESIGN.md).
